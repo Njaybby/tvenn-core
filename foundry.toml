@@ -1,0 +1,26 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.30"
+# QMS Testnet 2 runs Osaka from genesis (docs.qms.finance).
+evm_version = "osaka"
+optimizer = true
+# 10000 matches upstream ML-DSA verifier; at 200 its verify costs ~25% more gas.
+optimizer_runs = 10000
+bytecode_hash = "none"
+# Vendored ML-DSA verifier needs the IR pipeline (stack depth, and its gas figures assume it).
+via_ir = true
+# Tests read the ML-DSA helper hex and ACVP fixtures. Read-only, two directories.
+fs_permissions = [
+    { access = "read", path = "./vendor/evm-ml-dsa-verifier/helpers" },
+    { access = "read", path = "./test/fixtures" },
+]
+fmt = { line_length = 100, ignore = ["vendor/**"] }
+
+[fuzz]
+runs = 1000
+
+[invariant]
+runs = 256
+depth = 32

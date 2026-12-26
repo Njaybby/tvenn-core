@@ -1,0 +1,26 @@
+{
+  "name": "@tvenn/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sign in with Tvenn: passkey and post-quantum wallet sign-in for QMS apps",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./verify": { "types": "./dist/verify.d.ts", "default": "./dist/verify.js" }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-strip-types --test test/verify.test.ts",
+    "example": "npm run build && node example/server.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.0.1",
+    "@noble/hashes": "^1.8.2",
+    "@noble/post-quantum": "^0.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

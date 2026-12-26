@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example app</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 12vh auto; padding: 0 20px; color: #111318; }
+  h1 { font-size: 2.2rem; letter-spacing: -.03em; line-height: 1.1; }
+  code { word-break: break-all; font-size: .9em; }
+  #act { font: inherit; padding: 10px 20px; border-radius: 99px; border: 1px solid #c9ced9; background: #fff; cursor: pointer; }
+</style>
+<h1>Example app</h1>
+<p id="status" role="status">Not signed in.</p>
+<div id="slot"></div>
+<button id="act" hidden>Save a number on chain</button>
+<script type="module">
+  import { createTvenn, signInButton } from './sdk/index.js';
+  const status = document.getElementById('status'), act = document.getElementById('act'), slot = document.getElementById('slot');
+  const post = async (path, body) => {
+    const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body ?? {}) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    return data;
+  };
+  const tvenn = createTvenn(await (await fetch('/config')).json());
+  let me;
+  const signedIn = (address) => {
+    me = address;
+    status.innerHTML = 'Signed in as <code></code>';
+    status.querySelector('code').textContent = address;
+    slot.hidden = true; act.hidden = false;
+  };
+
+  slot.append(signInButton(tvenn, {
+    nonce: async () => (await post('/nonce')).nonce,
+    statement: 'Welcome to the example app.',
+    onSignIn: async (signIn) => signedIn((await post('/sign-in', signIn)).address), // the server decides, not this page
+    onError: (e) => { status.textContent = e.message; },
+  }));
+
+  act.addEventListener('click', async () => {
+    try {
+      // set(uint256) on the public testnet counter. Tvenn pays the fee.
+      const n = Math.floor(Math.random() * 1e6);
+      const hash = await tvenn.send({ from: me, to: '0x0206a238Aca9129cc6C34ffF066091881DE9009c', data: '0x60fe47b1' + n.toString(16).padStart(64, '0') });
+      status.innerHTML = 'Saved. <code></code>';
+      status.querySelector('code').textContent = hash;
+    } catch (e) { status.textContent = e.message; }
+  });
+  const { address } = await (await fetch('/me')).json();
+  if (address) signedIn(address);
+</script>
+</html>
