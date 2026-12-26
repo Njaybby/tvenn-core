@@ -5,6 +5,7 @@ import {FaceCardAccount} from "./FaceCardAccount.sol";
 import {MlDsa} from "./MlDsa.sol";
 
 /// @title FaceCardFactory
+/// @notice Creates Tvenn wallets. Tvenn was called FaceCard when this was deployed.
 /// @notice Publishes ML-DSA key blobs (permissionless) and deploys FaceCardAccounts (CREATE2).
 /// @dev Two steps, so a UserOp's initCode does only the sender's own CREATE2 (ERC-7562 OP-031):
 ///      1. `publishBlob(blob)` in an ordinary earlier transaction (about 4.1M gas, once per key).

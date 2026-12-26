@@ -19,6 +19,7 @@ struct PackedUserOperation {
 }
 
 /// @title FaceCardAccount
+/// @notice The Tvenn wallet. Tvenn was called FaceCard when this was deployed.
 /// @notice ERC-4337 v0.7 smart account. A UserOp is valid only if BOTH the WebAuthn P-256 passkey
 ///         assertion and the ML-DSA-44 signature verify over the same `userOpHash` (AND).
 /// @dev All keys are immutables, so validation reads no storage. The account is only callable by

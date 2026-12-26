@@ -8,6 +8,8 @@ Tvenn is a smart wallet on QMS where every transaction has to be signed by two k
 
 It runs on QMS Testnet 2 at https://tvenn-wallet.vercel.app. None of this has been audited, so please don't put real money behind it.
 
+Tvenn used to be called FaceCard. We renamed it on 22 December 2026, after the contracts were already deployed, so `FaceCardAccount` and `FaceCardFactory` are the Tvenn wallet and its factory.
+
 This repo has the wallet contracts, the Canary contracts and the SDK for signing in with Tvenn from another app. The website, the backend and the bridge live in a separate private repo.
 
 ## How it works
@@ -18,7 +20,7 @@ The wallet is an ERC-4337 account on EntryPoint v0.7. When you send something, t
 
 ## Layout
 
-- `src/FaceCardAccount.sol` is the wallet itself. FaceCard was the project's first name and the deployed contracts still use it.
+- `src/FaceCardAccount.sol` is the wallet itself.
 - `src/FaceCardFactory.sol` creates accounts with CREATE2 and publishes ML-DSA keys.
 - `src/HybridSignature.sol` encodes and decodes the two signatures.
 - `src/WebAuthn.sol`, `src/P256.sol` and `src/MlDsa.sol` do the signature checks.
@@ -34,7 +36,7 @@ https://tvenn-canary.vercel.app is a small app built on the SDK. It watches a se
 
 ## Deployed contracts
 
-QMS Testnet 2, chain id 19480.
+QMS Testnet 2, chain id 19480. The FaceCard names are from before the rename to Tvenn.
 
 | Contract | Address |
 |---|---|
