@@ -1,10 +1,31 @@
 # Sign in with Tvenn
 
 Lets people use their Tvenn wallet in your QMS app: one button to sign in, one call to ask for a transaction.
-Tvenn pays the network fee. Testnet only, nothing audited. The package is not on npm yet.
+Tvenn pays the network fee. Testnet only, nothing audited.
 
 Passkeys only work on the site they were made on, so your app opens a small Tvenn window, the person approves
 there, and the answer comes back to your page. Someone without a wallet can make one in that window.
+
+## Install
+
+The package isn't on npm yet, so build it from this repo. You need Node 22.
+
+```
+git clone https://github.com/Njaybby/tvenn-core
+cd tvenn-core/sdk
+npm install
+npm run build
+npm pack
+```
+
+That leaves `tvenn-sdk-0.1.0.tgz` in the folder. Copy it into your app and install it from there:
+
+```
+npm install ./tvenn-sdk-0.1.0.tgz
+```
+
+Commit the file along with your app, so your host can install it too. The button code runs in the browser, so your
+app needs a bundler such as Vite, Next or esbuild.
 
 ## Add the button
 
@@ -38,6 +59,8 @@ it on first use. `example/server.mjs` shows all of it.
 
 The check covers both signatures, that they were made for your site, on Tvenn's site, in the last 10 minutes, and
 that those keys belong to that wallet address. It asks the QMS network, not Tvenn's servers.
+People do approve the sign-in on Tvenn's website though, so that site has to be up, and you are trusting it to show
+them the right thing.
 
 ## Ask for a transaction
 
